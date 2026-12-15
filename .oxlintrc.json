@@ -1,0 +1,5 @@
+{
+  "plugins": ["typescript", "react", "unicorn", "oxc"],
+  "categories": { "correctness": "error" },
+  "ignorePatterns": ["dist", "dist-e2e", "test-results", "bench/.build"]
+}

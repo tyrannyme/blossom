@@ -1,0 +1,11 @@
+// blossom.tyranny.me. Only .github/workflows/deploy.yml in tyrannyme/blossom uses this.
+// Your own copy is wrangler.jsonc.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blossom",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "blossom.tyranny.me", "custom_domain": true }],
+  "assets": { "directory": "./dist" },
+}

@@ -1,0 +1,11 @@
+{
+  "printWidth": 100,
+  "ignorePatterns": [
+    "dist",
+    "dist-e2e",
+    "test-results",
+    "bench/.build",
+    "bench/results",
+    "pnpm-lock.yaml"
+  ]
+}

@@ -1,0 +1,13 @@
+allowBuilds:
+  esbuild: true
+  workerd: false
+savePrefix: ""
+minimumReleaseAgeExclude:
+  - "tsrs@0.23.0-ts7.1.0-beta"
+  - "@tsrs/win32-x64@0.23.0-ts7.1.0-beta"
+  - "@tsrs/darwin-x64@0.23.0-ts7.1.0-beta"
+  - "@tsrs/darwin-arm64@0.23.0-ts7.1.0-beta"
+  - "@tsrs/linux-x64-gnu@0.23.0-ts7.1.0-beta"
+  - "@tsrs/linux-x64-musl@0.23.0-ts7.1.0-beta"
+  - "@tsrs/linux-arm64-gnu@0.23.0-ts7.1.0-beta"
+  - "@tsrs/linux-arm64-musl@0.23.0-ts7.1.0-beta"

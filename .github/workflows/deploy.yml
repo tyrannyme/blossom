@@ -1,0 +1,64 @@
+name: Deploy
+
+# Deploys https://blossom.tyranny.me after CI passes on a push to main.
+# Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # A fork or copy has its own address, so this never runs there.
+    if: >-
+      github.repository == 'tyrannyme/blossom' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      # Running an old CI run again must not put an old version back. CI skips changes to the docs.
+      - id: current
+        shell: bash
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] ||
+            git diff --quiet HEAD origin/main -- . ':!*.md' ':!docs' ':!LICENSE'; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main has moved on, so a later run deploys."
+          fi
+        env:
+          EVENT: ${{ github.event_name }}
+      - if: steps.current.outputs.current == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - if: steps.current.outputs.current == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - if: steps.current.outputs.current == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.current.outputs.current == 'true'
+        run: pnpm build
+      # The log is public, so keep any workers.dev URL, which names the account, out of it.
+      - if: steps.current.outputs.current == 'true'
+        shell: bash # adds pipefail, so a failed deploy still fails the job
+        run: pnpm exec wrangler deploy --config wrangler.production.jsonc 2>&1 | sed -E 's#https://[^ ]*\.workers\.dev#<workers.dev URL>#g'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"

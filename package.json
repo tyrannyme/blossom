@@ -1,0 +1,59 @@
+{
+  "name": "blossom",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A painting app for mouse, pen and touch that runs in the browser",
+  "homepage": "https://blossom.tyranny.me",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tyrannyme/blossom.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsrs --noEmit --fast && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "deploy": "pnpm build && wrangler deploy",
+    "typecheck": "tsrs --noEmit --fast",
+    "lint": "oxlint .",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "test": "vitest run",
+    "bench": "node bench/run.mjs",
+    "bench:browser": "vite build --mode e2e --outDir dist-e2e && playwright test --config bench/playwright.config.ts",
+    "test:e2e": "vite build --mode e2e --outDir dist-e2e && playwright test",
+    "test:real": "vite build --mode e2e --outDir dist-e2e && playwright test real --reporter=line",
+    "test:compare": "vite build --mode e2e --outDir dist-e2e && playwright test compare --workers=1 --reporter=line",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e"
+  },
+  "dependencies": {
+    "@dayflow/blossom-color-picker-react": "1.2.1",
+    "@fontsource-variable/fraunces": "5.3.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "ag-psd": "34.1.0",
+    "fflate": "0.8.3",
+    "lucide-react": "1.33.0",
+    "mediabunny": "1.65.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.1.2",
+    "oxfmt": "0.63.0",
+    "oxlint": "1.78.0",
+    "tsrs": "0.23.0-ts7.1.0-beta",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.1.1",
+    "wrangler": "4.173.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.4.1"
+}

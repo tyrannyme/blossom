@@ -1,0 +1,9 @@
+// Puts Blossom on your own Cloudflare account, at <name>.<your subdomain>.workers.dev.
+// It is static files with no Worker script, so it needs no secrets and fits the free plan.
+// blossom.tyranny.me is deployed with wrangler.production.jsonc instead.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blossom",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" },
+}

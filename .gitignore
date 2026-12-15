@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-e2e
+test-results
+compare-results
+playwright-report
+.wrangler
+*.tsbuildinfo
+.DS_Store
+bench/.build
+bench/results
