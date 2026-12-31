@@ -1,5 +1,10 @@
 {
   "plugins": ["typescript", "react", "unicorn", "oxc"],
   "categories": { "correctness": "error" },
+  "rules": {
+    "react/immutability": "off",
+    "react/refs": "off",
+    "react/set-state-in-effect": "off"
+  },
   "ignorePatterns": ["dist", "dist-e2e", "test-results", "bench/.build"]
 }
