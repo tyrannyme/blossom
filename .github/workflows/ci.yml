@@ -55,7 +55,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # The runner image already has Chrome's libraries, and the app ships its own fonts.
       - run: pnpm exec playwright install --only-shell chromium
-      - run: pnpm test:e2e --shard=${{ matrix.shard }}/8
+      - run: pnpm test:e2e --workers=1 --shard=${{ matrix.shard }}/8
         env:
           SOFTWARE_GL: "1"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
