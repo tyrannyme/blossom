@@ -6,24 +6,87 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
-    <title>Blossom</title>
+    <title>Blossom | Free online painting and drawing app with layers</title>
     <meta
       name="description"
-      content="A painting app for mouse, pen and touch, with layers, masks and PSD files. It runs in your browser, needs no account, and keeps your work on your device."
+      content="Draw in your browser with a mouse, pen or finger. Blossom supports pen pressure, masks and PSD files. Your paintings stay on your device."
     />
-    <meta property="og:title" content="Blossom" />
+    <meta
+      property="og:title"
+      content="Blossom | Free online painting and drawing app with layers"
+    />
     <meta
       property="og:description"
-      content="A painting app for mouse, pen and touch. It runs in your browser, needs no account, and keeps your work on your device."
+      content="Draw in your browser with a mouse, pen or finger. Blossom supports pen pressure, masks and PSD files. Your paintings stay on your device."
     />
     <meta property="og:image" content="https://blossom.tyranny.me/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://blossom.tyranny.me/" />
+    <meta property="og:url" content="https://blossom.tyranny.me/" />
+    <meta property="og:site_name" content="Blossom" />
+    <meta name="twitter:site" content="@tyrannyme" />
+    <meta
+      name="twitter:title"
+      content="Blossom | Free online painting and drawing app with layers"
+    />
+    <meta
+      name="twitter:description"
+      content="Draw in your browser with a mouse, pen or finger. Blossom supports pen pressure, masks and PSD files. Your paintings stay on your device."
+    />
+    <meta name="twitter:image" content="https://blossom.tyranny.me/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Blossom",
+        "description": "Draw in your browser with a mouse, pen or finger. Blossom supports pen pressure, masks and PSD files. Your paintings stay on your device.",
+        "url": "https://blossom.tyranny.me/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any, in a web browser",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        },
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Organization",
+          "name": "Tyranny",
+          "url": "https://tyranny.me/"
+        },
+        "image": "https://blossom.tyranny.me/og.png",
+        "sameAs": "https://github.com/tyrannyme/blossom",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tyranny",
+          "url": "https://tyranny.me/"
+        },
+        "browserRequirements": "Needs JavaScript and WebGL2"
+      }
+    </script>
     <meta property="og:type" content="website" />
     <link rel="icon" href="/icon.png" />
     <meta name="theme-color" content="#f4f6fb" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Blossom is a free drawing and painting app</h1>
+      <p>
+        Blossom needs JavaScript and a current browser with WebGL2. Turn on JavaScript to start
+        painting. Blossom is free and open source. There’s nothing to install and you don’t need an
+        account.
+      </p>
+      <p>
+        Draw with a mouse, a pen or your finger. Try all nine brushes, from pencil to watercolor. If
+        you use a pen, Blossom responds to pressure and tilt.
+      </p>
+      <p>
+        Put your sketch on one layer and paint on another. Make selections, add masks and try
+        different blend modes. You can work with PSD files. Your paintings stay on your device.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

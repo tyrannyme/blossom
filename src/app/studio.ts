@@ -395,6 +395,8 @@ export class Studio {
   readonly #assist: AssistController;
   readonly #viewListeners = new Set<() => void>();
   #changesOnly = true;
+  /** What the page is called while the painting has no name, for the tab and for search engines. */
+  #pageTitle = document.title;
   #openedName = "";
   #captureEdit: Rect | null = null;
   /** Names the layer a suggestion becomes, after what was asked for. */
@@ -749,7 +751,7 @@ export class Studio {
     }
     this.store.set(state);
     document.title =
-      state.paintingName === "Untitled" ? "Blossom" : `${state.paintingName} · Blossom`;
+      state.paintingName === "Untitled" ? this.#pageTitle : `${state.paintingName} · Blossom`;
     const known = state.layers.map(({ id }) => id);
     const kept = this.store.get().selectedLayers.filter((id) => known.includes(id));
     const groupKept = state.groups.some(({ id }) => id === this.store.get().selectedGroup);
